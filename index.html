@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete C Language - Select Your Language</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            text-align: center;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .subscription-section {
+            padding: 40px 20px;
+            background: #f8f9fa;
+        }
+        
+        .subscription-section h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .subscription-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .subscription-card {
+            width: 250px;
+            padding: 25px 15px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .subscription-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .weekly-card {
+            border-top: 5px solid #3498db;
+        }
+        
+        .monthly-card {
+            border-top: 5px solid #e74c3c;
+        }
+        
+        .permanent-card {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .trial-card {
+            border-top: 5px solid #f39c12;
+        }
+        
+        .subscription-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .weekly-card .subscription-icon {
+            color: #3498db;
+        }
+        
+        .monthly-card .subscription-icon {
+            color: #e74c3c;
+        }
+        
+        .permanent-card .subscription-icon {
+            color: #2ecc71;
+        }
+        
+        .trial-card .subscription-icon {
+            color: #f39c12;
+        }
+        
+        .subscription-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .subscription-card .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .weekly-card .price {
+            color: #3498db;
+        }
+        
+        .monthly-card .price {
+            color: #e74c3c;
+        }
+        
+        .permanent-card .price {
+            color: #2ecc71;
+        }
+        
+        .trial-card .price {
+            color: #f39c12;
+        }
+        
+        .subscription-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        
+        .select-sub-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .weekly-card .select-sub-btn {
+            background: #3498db;
+        }
+        
+        .monthly-card .select-sub-btn {
+            background: #e74c3c;
+        }
+        
+        .permanent-card .select-sub-btn {
+            background: #2ecc71;
+        }
+        
+        .trial-card .select-sub-btn {
+            background: #f39c12;
+        }
+        
+        .select-sub-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .language-selection {
+            padding: 40px 20px;
+            display: none;
+        }
+        
+        .language-selection h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .language-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .language-card {
+            width: 280px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .language-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .urdu-option {
+            border-top: 5px solid #3498db;
+        }
+        
+        .english-option {
+            border-top: 5px solid #e74c3c;
+        }
+        
+        .language-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .urdu-option .language-icon {
+            color: #3498db;
+        }
+        
+        .english-option .language-icon {
+            color: #e74c3c;
+        }
+        
+        .language-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .language-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .select-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+        
+        .urdu-option .select-btn {
+            background: #3498db;
+        }
+        
+        .english-option .select-btn {
+            background: #e74c3c;
+        }
+        
+        .select-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Pages Styles */
+        .content-page {
+            display: none;
+            padding: 20px;
+            text-align: left;
+            background: #1a202c;
+            color: #e2e8f0;
+            min-height: 80vh;
+        }
+        
+        .content-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 2rem;
+        }
+        
+        .content-card {
+            background-color: #2d3748;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-card h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4fd1c5;
+            margin-bottom: 1rem;
+        }
+        
+        .content-card p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .code-block {
+            background-color: #171923;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.75rem 1.5rem;
+            background-color: #4fd1c5;
+            color: #1a202c;
+            border-radius: 9999px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            background-color: #38b2ac;
+        }
+        
+        .footer {
+            padding: 20px;
+            background: #ecf0f1;
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .modal h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .modal p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .modal-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .confirm-btn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .cancel-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .trial-used {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .trial-used .select-sub-btn {
+            background: #95a5a6 !important;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subscription-options, .language-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .subscription-card, .language-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Subscription Section -->
+        <div class="subscription-section" id="subscriptionSection">
+            <div class="header">
+                <h1>Complete C Language</h1>
+                <p>Choose a subscription plan to continue</p>
+            </div>
+            
+            <h2>Select Your Subscription Plan</h2>
+            
+            <div class="subscription-options">
+                <div class="subscription-card weekly-card" onclick="openPasswordModal('weekly')">
+                    <div class="subscription-icon">
+                        <i class="material-icons">date_range</i>
+                    </div>
+                    <h3>Weekly</h3>
+                    <div class="price">10</div>
+                    <p>Access for 7 days</p>
+                    <div class="select-sub-btn">Select Weekly</div>
+                </div>
+                
+                <div class="subscription-card monthly-card" onclick="openPasswordModal('monthly')">
+                    <div class="subscription-icon">
+                        <i class="material-icons">calendar_today</i>
+                    </div>
+                    <h3>Monthly</h3>
+                    <div class="price">25</div>
+                    <p>Access for 30 days</p>
+                    <div class="select-sub-btn">Select Monthly</div>
+                </div>
+                
+                <div class="subscription-card permanent-card" onclick="openPasswordModal('permanent')">
+                    <div class="subscription-icon">
+                        <i class="material-icons">all_inclusive</i>
+                    </div>
+                    <h3>Permanent</h3>
+                    <div class="price">250</div>
+                    <p>Lifetime access</p>
+                    <div class="select-sub-btn">Select Permanent</div>
+                </div>
+                
+                <div class="subscription-card trial-card" id="trialCard" onclick="activateTrial()">
+                    <div class="subscription-icon">
+                        <i class="material-icons">card_giftcard</i>
+                    </div>
+                    <h3>Free Trial</h3>
+                    <div class="price">FREE</div>
+                    <p>Try for 24 hours</p>
+                    <div class="select-sub-btn">Try Free</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Language Selection Section -->
+        <div class="language-selection" id="languageSelection">
+            <div class="header">
+                <h1>Complete C Language</h1>
+                <p>Select your preferred language to continue</p>
+            </div>
+            
+            <h2>Select Your Language</h2>
+            
+            <div class="language-options">
+                <div class="language-card urdu-option" onclick="showContent('urdu')">
+                    <div class="language-icon">
+                        <i class="material-icons">translate</i>
+                    </div>
+                    <h3>Urdu</h3>
+                    <p>C language resources in Urdu</p>
+                    <div class="select-btn">Select Urdu</div>
+                </div>
+                
+                <div class="language-card english-option" onclick="showContent('english')">
+                    <div class="language-icon">
+                        <i class="material-icons">language</i>
+                    </div>
+                    <h3>English</h3>
+                    <p>C language resources in English</p>
+                    <div class="select-btn">Select English</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Urdu Content Page -->
+        <div class="content-page" id="urduContent">
+            <div class="content-container">
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-teal-400 mb-2">Chapter 1 Introduction to C</h1>
+                </header>
+
+                <main>
+                    <div class="content-card">
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.1 Simple Definations</h2>
+                        <p>C language main hame bohot si chezo ke bare main malomat honi chayie kuch cheze niche batayi gayi hai.</p>
+                        <p><strong>1.C kaha likhe?</strong></p>
+                        <p>Is ko sirf likhna hi nhi balke run karna bhi zarori hota hai or ye kam bohot se software karte hai jaha ham apna program likh or run karwa sakte hai jaise ek example hai VS Code par main yaha GDP Compiler ka use karo ga ye ek online C compiler hota hai jis main ja kar hame bas apni programing language select karni hai or apnna program likhne ke bad run karna hai.</p>
+                        <p><strong>2.Compiler kya hota hai.</strong></p>
+                        <p>Ek example lete hai ke ek banda hai jise english ati hai ose ek chinese banda a kar kehta hai ke bhai tumhare 200 rupess gir gaye the ab english wale ko to os ki samaj aye gi nhi agar os ki bat samajni hai to google translater ka use karna hoga ese hi computer se koy kam karwana hai to os ko osi zaban main batana hoga jis ke lye ham programing languages use karte hai phir compiler ki madad se ose computer ki language main translate karte hai.Ab ham direct ye likh de ke e computer screen main ye print karo "Main Najaf ho" to ye sahi nhi hai ham programing language ka use kar ke ye kam kare ge.</p>
+                        <p><strong>3.Text Editor kya hota hai</strong></p>
+                        <p>Jaha ham apna program likhte hai or edit karte hai ose hi Text Editor kehte hai jese GDP Compiler ho gya ese.</p>
+                        <p><strong>4.Functions kya hote hai</strong><p>
+                        <p>Ap log ek example lo ke ap ek pizza wale ke pas gaye or ap ne kaha ke bhai ek pizza dede to wo ap ko pizza dega matlab ap ne pizze wale bhai ka istamal kya pizza bnane ke lye to ise function kehte hai computer ki zaban main ham log function ko koy kam karwane ke lye use karte hai ye function C main use hote hai kuch function is main pehle se hi define hote hai matlab pehle se hi ye bataya jata hai ke ye function kya kam kare ga.</p>
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.2 Structure of C language</h2>
+                        <p>C language 3 hiso main bata hoa hai jis ke bare main ham abhi parhe ge.</p>
+                        <p><strong>1.Header Section</strong></p>
+                        <p>Yad kare mene ap ko functions ke bare main bataya tha ke kuch functions C main pehle se hi define hote hai ham os ka use kar sakte hai par os ka use karne se pehle ek file ko include karna hoga jaha ye define hoge matlab wo file jaha ye sab likha hoga ke function kya kam kare ge to os file ko is tarha include kare ge <strong>#include&lt;file_name&gt;</strong> is tarha wo file koy bhi ho sakti hai for example stdio.h is ka matlab hota hai standard input output matlab ham log is ka use input lene or outpu dene ke lye use kare ge is ke ilawa bhi bohot hote hai jaise math.h conio.h wegara.</p>
+                        <p>Is main main() function bhi use hota hai koy bhi C language ho os main main() function hota hi hota hai or ye execution ka starting point hota hai.Jin logo ko execute ka matlab nhi pata on ko main ye batao ke is ka matlab hota hai program ka chalna program ka computer language main translate ho kar run karna.</p>
+                        <p><strong>3.Body of main() function</strong></p>
+                        <p>main() function ki body curly braces {} ke andar likhi jati hai.Jo kuch yaha pe likha jaye wo is ki body banati hai.Matlab jo code execute hona hai wo yaha likha jata hai.<p>
+                        
+                        <pre><code class="language-cpp code-block">#include&lt;stdio.h&gt;
+
+int main() {
+    printf("Hi my name is Najaf");
+    return 0;
+}</code></pre>
+                       <p><strong>Output: Hi my name is Najaf</strong></p>
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.3 Note karne wale point</h2>
+                       <p><strong>1.</strong>jab bhi program likhte hoye ek code ki line khatam ho to semi colon ; lagana zarori hota hai nhi to error aye ga.</p>
+                       <p><strong>2.</strong>C language main ek cheze bohot comon hai ke a is not equal to A yani small a capital A ke brabar nhi hoga agar abhi kuch samaj nhi ayi to age ja kar a jaye gi.</p>
+                       <p><strong>3.</strong>Mene code ke end main return 0; kyo likha is ka jawab ye hai ke ye likhna zarori hota hai nhi likho ge to koy error to nhi aye ga par likhna zarori hota hai ye ek ache programmer ki nishani hoti hai.</P>
+                    </div>
+                </main>
+                
+                <div class="text-center mt-8">
+                    <div class="back-btn" onclick="showLanguageSelection()">← Wapis Language Selection Par Jayen</div>
+                </div>
+                
+                <h2 class="text-2xl font-semibold mb-4 text-teal-300 text-center mt-8">Created and Designed by Najaf</h2>
+            </div>
+        </div>
+        
+        <!-- English Content Page -->
+        <div class="content-page" id="englishContent">
+            <div class="content-container">
+                <header class="text-center mb-12">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-teal-400 mb-2">Chapter 1 Introduction to C</h1>
+                </header>
+
+                <main>
+                    <div class="content-card">
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.1 Simple Definitions</h2>
+                        <p>To learn the C language, we need to be aware of many things. Some of these things are mentioned below:</p>
+                        
+                        <p><strong>1. Where to write C?</strong></p>
+                        <p>It's necessary not only to write the program but also to run it. Many software tools do this, allowing us to write and execute our program. VS Code is one example, but I will be using the <strong>GDP Compiler</strong> here. This is an online C compiler where we just have to select our programming language, write our program, and then click run.</p>
+                        
+                        <p><strong>2. What is a Compiler?</strong></p>
+                        <p>Let's take an example: A person who knows English is approached by a Chinese person who says, "Brother, you dropped your 200 rupees." The English speaker won't understand what he's saying. To understand his words, a tool like Google Translate would be needed. Similarly, if we want the computer to perform a task, we have to tell it in its own language. For this, we use <strong>programming languages</strong>. Then, with the help of a <strong>compiler</strong>, we translate it into the computer's language. It's not correct to just write, "O computer, print 'Main Najaf ho' on the screen." We will use a programming language to achieve this task.</p>
+                        
+                        <p><strong>3. What is a Text Editor?</strong></p>
+                        <p>The place where we write and edit our program is called a <strong>Text Editor</strong>, for example, GDP Compiler.</p>
+                        
+                        <p><strong>4. What are Functions?</strong></p>
+                        <p>Imagine you go to a pizza place and ask the person for a pizza. They will give you the pizza. This means you used the pizza maker to make the pizza. In computer terms, this is called a <strong>function</strong>. We use functions in the C language to get a task done. Some functions are <strong>predefined</strong> in C; this means it's already specified what that function will do.</p>
+                        
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.2 Structure of C language</h2>
+                        <p>The C language is divided into three parts, which we will study now:</p>
+                        
+                        <p><strong>1. Header Section</strong></p>
+                        <p>Remember I told you about functions that are predefined in C? We can use them, but before using them, we have to <strong>include a file</strong> where they are defined. This is the file that contains all the definitions of what the functions will do. This file is included in this way: <strong><code>#include&lt;file_name&gt;</code></strong>. The file can be anything, for example, <strong><code>stdio.h</code></strong>. This stands for <strong>standard input/output</strong>, which means we will use it for taking input and giving output. There are many other files as well, like `math.h`, `conio.h`, etc.</p>
+                        
+                        <p><strong>2. <code>main()</code> Function</strong></p>
+                        <p>The <strong><code>main()</code> function</strong> is also used. Any C language program will have a `main()` function. This function is the <strong>starting point of execution</strong>. For those who don't know what execution means, it means the program running, or the program being translated into computer language and then running.</p>
+                        
+                        <p><strong>3. Body of <code>main()</code> function</strong></p>
+                        <p>The body of the `main()` function is written inside <strong>curly braces `{}`</strong>. Whatever is written here forms its body. This means the code that needs to be executed is written here.</p>
+                        
+                        <pre><code class="language-cpp code-block">#include&lt;stdio.h&gt;
+
+int main() {
+    printf("Hi my name is Najaf");
+    return 0;
+}</code></pre>
+                       <p><strong>Output: Hi my name is Najaf</strong></p>
+                       
+                        <h2 class="text-2xl font-semibold mb-4 text-teal-300">1.3 Points to Note</h2>
+                       <p><strong>1.</strong> When you finish a line of code while writing a program, it's necessary to put a <strong>semi-colon (`;`)</strong>; otherwise, you will get an error.</p>
+                       
+                       <p><strong>2.</strong> In the C language, one thing is very common: <strong>`a` is not equal to `A`</strong>. This means a lowercase 'a' is not equal to an uppercase 'A'. (This is also known as <strong>case-sensitivity</strong>). If you don't understand it now, you will later on.</p>
+                       
+                       <p><strong>3.</strong> Why did I write <strong>`return 0;`</strong> at the end of the code? The answer is that it's important to write it. Even if you don't write it, you won't get an error, but it is necessary to write it. This is a sign of a good programmer.</P>
+                    </div>
+                </main>
+                
+                <div class="text-center mt-8">
+                    <div class="back-btn" onclick="showLanguageSelection()">← Go back to Language Selection</div>
+                </div>
+                
+                <h2 class="text-2xl font-semibold mb-4 text-teal-300 text-center mt-8">Created and Designed by Najaf</h2>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Complete C by RNK | Created by Najaf</p>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Enter Password</h2>
+            <p id="modalDescription">Please enter the password for your selected subscription plan.</p>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Enter password">
+            <div class="modal-buttons">
+                <button class="modal-btn confirm-btn" onclick="verifyPassword()">Confirm</button>
+                <button class="modal-btn cancel-btn" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        let subscriptionType = null;
+        
+        const passwords = {
+            weekly: "2809rnk10",
+            monthly: "2809rnk25",
+            permanent: "2809rnkinf"
+        };
+        
+        function checkSubscriptionStatus() {
+            const subscriptionData = localStorage.getItem('cLanguageSubscription');
+            const trialUsed = localStorage.getItem('trialUsed') === 'true';
+            
+            // Hide trial if already used
+            if (trialUsed) {
+                document.getElementById('trialCard').classList.add('trial-used');
+                document.getElementById('trialCard').onclick = function() {
+                    alert('You have already used your free trial! Please choose a subscription plan.');
+                };
+            }
+            
+            if (subscriptionData) {
+                const data = JSON.parse(subscriptionData);
+                const now = new Date().getTime();
+                
+                if (data.type === 'trial' && now < data.expiry) {
+                    showLanguageSelection();
+                } else if (data.type === 'weekly' && now < data.expiry) {
+                    showLanguageSelection();
+                } else if (data.type === 'monthly' && now < data.expiry) {
+                    showLanguageSelection();
+                } else if (data.type === 'permanent') {
+                    showLanguageSelection();
+                } else {
+                    localStorage.removeItem('cLanguageSubscription');
+                    showSubscriptionSection();
+                }
+            } else {
+                showSubscriptionSection();
+            }
+        }
+        
+        function showSubscriptionSection() {
+            document.getElementById('subscriptionSection').style.display = 'block';
+            document.getElementById('languageSelection').style.display = 'none';
+            document.getElementById('urduContent').style.display = 'none';
+            document.getElementById('englishContent').style.display = 'none';
+        }
+        
+        function showLanguageSelection() {
+            document.getElementById('subscriptionSection').style.display = 'none';
+            document.getElementById('languageSelection').style.display = 'block';
+            document.getElementById('urduContent').style.display = 'none';
+            document.getElementById('englishContent').style.display = 'none';
+        }
+        
+        function showContent(language) {
+            document.getElementById('subscriptionSection').style.display = 'none';
+            document.getElementById('languageSelection').style.display = 'none';
+            
+            if (language === 'urdu') {
+                document.getElementById('urduContent').style.display = 'block';
+                document.getElementById('englishContent').style.display = 'none';
+            } else {
+                document.getElementById('urduContent').style.display = 'none';
+                document.getElementById('englishContent').style.display = 'block';
+            }
+            
+            // Apply syntax highlighting
+            hljs.highlightAll();
+        }
+        
+        function openPasswordModal(type) {
+            subscriptionType = type;
+            const modal = document.getElementById('passwordModal');
+            
+            if (type === 'weekly') {
+                document.getElementById('modalTitle').textContent = 'Weekly Subscription - 10';
+                document.getElementById('modalDescription').textContent = 'Please enter the password for the weekly subscription plan.';
+            } else if (type === 'monthly') {
+                document.getElementById('modalTitle').textContent = 'Monthly Subscription - 25';
+                document.getElementById('modalDescription').textContent = 'Please enter the password for the monthly subscription plan.';
+            } else if (type === 'permanent') {
+                document.getElementById('modalTitle').textContent = 'Permanent Subscription - 250';
+                document.getElementById('modalDescription').textContent = 'Please enter the password for the permanent subscription plan.';
+            }
+            
+            document.getElementById('passwordInput').value = '';
+            modal.style.display = 'flex';
+        }
+        
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            subscriptionType = null;
+        }
+        
+        function verifyPassword() {
+            const passwordInput = document.getElementById('passwordInput').value;
+            const correctPassword = passwords[subscriptionType];
+            
+            if (passwordInput === correctPassword) {
+                activateSubscription(subscriptionType);
+                closePasswordModal();
+            } else {
+                alert('Incorrect password. Please try again.');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+        
+        function activateSubscription(type) {
+            const now = new Date().getTime();
+            let expiry = now;
+            
+            if (type === 'weekly') {
+                expiry = now + (7 * 24 * 60 * 60 * 1000);
+            } else if (type === 'monthly') {
+                expiry = now + (30 * 24 * 60 * 60 * 1000);
+            } else if (type === 'permanent') {
+                expiry = null;
+            }
+            
+            const subscriptionData = {
+                type: type,
+                activated: now,
+                expiry: expiry
+            };
+            
+            localStorage.setItem('cLanguageSubscription', JSON.stringify(subscriptionData));
+            alert('Subscription activated successfully!');
+            showLanguageSelection();
+        }
+        
+        function activateTrial() {
+            const trialUsed = localStorage.getItem('trialUsed') === 'true';
+            
+            if (trialUsed) {
+                alert('You have already used your free trial! Please choose a subscription plan.');
+                return;
+            }
+            
+            const now = new Date().getTime();
+            const expiry = now + (24 * 60 * 60 * 1000);
+            
+            const trialData = {
+                type: 'trial',
+                activated: now,
+                expiry: expiry
+            };
+            
+            localStorage.setItem('cLanguageSubscription', JSON.stringify(trialData));
+            localStorage.setItem('trialUsed', 'true');
+            
+            alert('Free trial activated for 24 hours!');
+            showLanguageSelection();
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSubscriptionStatus();
+        });
+    </script>
+</body>
+</html>
